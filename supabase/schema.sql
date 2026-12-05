@@ -71,25 +71,6 @@ declare
   points bigint;
   seller_rank bigint;
 begin
-  select
-    count(*) filter (where event_type = 'message' and is_ticket = false),
-    count(*) filter (where event_type = 'message' and is_ticket = true),
-    count(*) filter (where event_type = 'ticket_completed')
-  into
-    points,
-    seller_rank,
-    seller_rank
-  from public.activity_events
-  where seller_id = p_seller_id;
-
-  -- Calculate totals and score independently for clarity.
-  select
-    count(*) filter (where event_type = 'message' and is_ticket = false),
-    count(*) filter (where event_type = 'message' and is_ticket = true),
-    count(*) filter (where event_type = 'ticket_completed')
-  into points, seller_rank, points
-  from public.activity_events where seller_id = p_seller_id;
-
   with totals as (
     select seller_id,
       count(*) filter (where event_type = 'message' and is_ticket = false) as server_messages,
