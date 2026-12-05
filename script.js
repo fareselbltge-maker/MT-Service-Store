@@ -50,11 +50,27 @@ async function loadDiscordSellers(){
     if(!response.ok)throw new Error("sellers unavailable");
     const sellers=await response.json();
     if(!Array.isArray(sellers)||!sellers.length){host.innerHTML='<div class="review-empty">لم يتم العثور على أعضاء برتبة البائع حتى الآن.</div>';return;}
-    host.innerHTML=sellers.map(seller=>`<article class="seller-card"><img class="seller-avatar" src="${escapeHtml(seller.avatar)}" alt="" loading="lazy"><h3>${escapeHtml(seller.username)}</h3><span class="seller-tag">MT Seller</span><p>بائع معتمد في مجتمع MT Service</p><a href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a></article>`).join("");
+    host.innerHTML=sellers.map(seller=>'<article class="seller-card"><img class="seller-avatar" src="'+escapeHtml(seller.avatar)+'" alt="" loading="lazy"><h3>'+escapeHtml(seller.username)+'</h3><span class="seller-tag">MT Seller</span><p>بائع معتمد في مجتمع MT Service</p><a class="seller-profile-link" href="seller.html?id='+encodeURIComponent(seller.id)+'">عرض الملف الشخصي ↗</a></article>').join("");
   }catch(error){host.innerHTML='<div class="review-empty">تعذر تحميل قائمة البائعين. تأكد من إعداد Discord Bot على الموقع.</div>';}
+}
+async function loadSellerProfile(){
+  const host=document.getElementById("sellerProfile");
+  if(!host)return;
+  const sellerId=new URLSearchParams(window.location.search).get("id");
+  if(!sellerId){host.innerHTML='<div class="profile-state">رابط الملف الشخصي غير مكتمل. <a href="sellers.html">ارجع لقائمة البائعين</a>.</div>';return;}
+  try{
+    const response=await fetch("/api/sellers");
+    if(!response.ok)throw new Error("seller list unavailable");
+    const sellers=await response.json();
+    const seller=Array.isArray(sellers)?sellers.find(item=>String(item.id)===sellerId):null;
+    if(!seller){host.innerHTML='<div class="profile-state">البائع ده مش موجود في القائمة حاليًا. <a href="sellers.html">شوف كل البائعين</a>.</div>';return;}
+    document.title= seller.username+" | MT Service Store";
+    host.innerHTML='<article class="seller-profile-card"><div class="profile-aura"></div><div class="profile-avatar-ring"><img class="profile-avatar" src="'+escapeHtml(seller.avatar)+'" alt="" loading="lazy"></div><span class="seller-tag profile-verified">✓ بائع معتمد · MT Seller</span><h1>'+escapeHtml(seller.username)+'</h1><p class="profile-handle">@'+escapeHtml(seller.discordUsername||seller.username)+'</p><div class="profile-divider"></div><p class="profile-description">عضو معتمد ضمن فريق البائعين في مجتمع MT Service. تواصل مع فريقنا عبر Discord للاستفسار عن الخدمات والطلبات.</p><div class="profile-actions"><a class="btn btn-primary" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a><a class="btn btn-outline" href="sellers.html">كل البائعين</a></div></article>';
+  }catch(error){host.innerHTML='<div class="profile-state">تعذر تحميل الملف الشخصي حاليًا. تأكد من إعداد Discord Bot ثم حاول مرة أخرى.</div>';}
 }
 loadDiscordReviews();
 loadDiscordSellers();
+loadSellerProfile();
 
 /* Pause the review marquee whenever the pointer is over it, then resume on exit. */
 const reviewTicker = document.getElementById("reviewTicker");
