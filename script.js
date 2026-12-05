@@ -54,19 +54,38 @@ async function loadDiscordSellers(){
   }catch(error){host.innerHTML='<div class="review-empty">تعذر تحميل قائمة البائعين. تأكد من إعداد Discord Bot على الموقع.</div>';}
 }
 async function loadSellerProfile(){
-  const host=document.getElementById("sellerProfile");
-  if(!host)return;
-  const sellerId=new URLSearchParams(window.location.search).get("id");
-  if(!sellerId){host.innerHTML='<div class="profile-state">رابط الملف الشخصي غير مكتمل. <a href="sellers.html">ارجع لقائمة البائعين</a>.</div>';return;}
-  try{
-    const response=await fetch("/api/sellers");
-    if(!response.ok)throw new Error("seller list unavailable");
-    const sellers=await response.json();
-    const seller=Array.isArray(sellers)?sellers.find(item=>String(item.id)===sellerId):null;
-    if(!seller){host.innerHTML='<div class="profile-state">البائع ده مش موجود في القائمة حاليًا. <a href="sellers.html">شوف كل البائعين</a>.</div>';return;}
-    document.title= seller.username+" | MT Service Store";
-    host.innerHTML='<article class="seller-profile-card"><div class="profile-aura"></div><div class="profile-avatar-ring"><img class="profile-avatar" src="'+escapeHtml(seller.avatar)+'" alt="" loading="lazy"></div><span class="seller-tag profile-verified">✓ بائع معتمد · MT Seller</span><h1>'+escapeHtml(seller.username)+'</h1><p class="profile-handle">@'+escapeHtml(seller.discordUsername||seller.username)+'</p><div class="profile-divider"></div><p class="profile-description">عضو معتمد ضمن فريق البائعين في مجتمع MT Service. تواصل مع فريقنا عبر Discord للاستفسار عن الخدمات والطلبات.</p><div class="profile-actions"><a class="btn btn-primary" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a><a class="btn btn-outline" href="sellers.html">كل البائعين</a></div></article>';
-  }catch(error){host.innerHTML='<div class="profile-state">تعذر تحميل الملف الشخصي حاليًا. تأكد من إعداد Discord Bot ثم حاول مرة أخرى.</div>';}
+ const host=document.getElementById("sellerProfile");if(!host)return;
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){host.innerHTML='<div class="profile-state">رابط الملف الشخصي غير مكتمل. <a href="sellers.html">كل البائعين</a></div>';return;}
+ try{
+  const response=await fetch("/api/sellers");if(!response.ok)throw Error("sellers unavailable");
+  const sellers=await response.json(),seller=Array.isArray(sellers)?sellers.find(x=>String(x.id)===id):null;
+  if(!seller){host.innerHTML='<div class="profile-state">البائع غير موجود حاليًا. <a href="sellers.html">كل البائعين</a></div>';return;}
+  document.title=seller.username+" | MT Service Store";
+  host.innerHTML=`<section class="seller-dashboard">
+   <div class="seller-dashboard-top"><div><span class="dashboard-kicker">MT SERVICE STORE / SELLER INSIGHTS</span><h1>لوحة أداء البائع</h1><p>ملخص نشاط البائع وتفاعله داخل مجتمع MT Service.</p></div><a class="dashboard-back" href="sellers.html">كل البائعين ←</a></div>
+   <section class="seller-identity-panel"><div class="seller-identity-main"><img src="${escapeHtml(seller.avatar)}" class="dashboard-avatar" alt=""><div><span class="seller-tag">✓ بائع معتمد</span><h2>${escapeHtml(seller.username)}</h2><p>@${escapeHtml(seller.discordUsername||seller.username)}</p></div></div><a class="btn btn-primary" href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a></section>
+   <div class="dashboard-section-title"><div><h2>ملخص الأداء</h2><p>الأرقام الفعلية المسجلة من Discord.</p></div><span class="dashboard-period">من بداية التتبع</span></div>
+   <section class="seller-metric-grid">
+    <article class="seller-metric"><span class="metric-icon">✉</span><p>رسائل السيرفر</p><strong data-stat="serverMessages">—</strong><small>رسائل مسجلة للبائع</small></article>
+    <article class="seller-metric"><span class="metric-icon">▤</span><p>رسائل التذاكر</p><strong data-stat="ticketMessages">—</strong><small>داخل قنوات التذاكر</small></article>
+    <article class="seller-metric"><span class="metric-icon">✓</span><p>التذاكر المكتملة</p><strong data-stat="completedTickets">—</strong><small>تذاكر تم إغلاقها</small></article>
+    <article class="seller-metric"><span class="metric-icon">★</span><p>مستوى البائع</p><strong class="metric-level" data-stat="level">قيد التحديد</strong><small data-stat="rank">سيظهر الترتيب بعد بدء التتبع</small></article>
+   </section>
+   <section class="seller-dashboard-lower"><article class="dashboard-chart-panel"><div class="dashboard-panel-heading"><div><h3>نشاط البائع</h3><p>تطور الرسائل المسجلة بمرور الوقت</p></div><span class="chart-legend"><i></i> النشاط</span></div><div class="activity-chart" id="sellerActivityChart"><div class="chart-empty"><span>◷</span><b>لا توجد بيانات نشاط حتى الآن</b><small>سيظهر الرسم بعد ربط متتبع Discord.</small></div></div></article>
+   <article class="dashboard-status-panel"><h3>حالة التتبع</h3><div class="tracking-status"><span class="tracking-status-dot"></span><b id="trackingStatus">لم يبدأ تسجيل النشاط بعد</b></div><p id="trackingMessage">لن نعرض أرقامًا تقديرية. الإحصائيات ستظهر بعد تشغيل بوت التتبع وربطه بقاعدة بيانات دائمة.</p><div class="seller-level-note"><b>كيف يتم تحديد المستوى؟</b><span>حسب نشاط البائع الحقيقي في السيرفر والتذاكر، مع استبعاد رسائل البوتات والرسائل المكررة.</span></div></article></section>
+   <div class="dashboard-footer-note">يتم تحديث الإحصائيات عند توصيل نظام تسجيل نشاط Discord.</div></section>`;
+  loadSellerActivity(id);
+ }catch(error){host.innerHTML='<div class="profile-state">تعذر تحميل الملف الشخصي حاليًا. تأكد من إعداد Discord Bot.</div>';}
+}
+async function loadSellerActivity(id){
+ const status=document.getElementById("trackingStatus"),message=document.getElementById("trackingMessage");
+ try{
+  const r=await fetch("/api/seller-stats?id="+encodeURIComponent(id));if(!r.ok)throw Error("not configured");
+  const data=await r.json();if(data.tracking!==true)throw Error("not configured");
+  for(const key of ["serverMessages","ticketMessages","completedTickets","level","rank"]){const el=document.querySelector('[data-stat="'+key+'"]');if(el&&data[key]!=null)el.textContent=typeof data[key]==="number"?data[key].toLocaleString("en-US"):data[key];}
+  if(status)status.textContent="نظام التتبع يعمل";if(message)message.textContent="يتم عرض البيانات المسجلة فعليًا لهذا البائع.";
+ }catch(e){if(status)status.textContent="لم يبدأ تسجيل النشاط بعد";if(message)message.textContent="لا توجد قاعدة بيانات نشاط متصلة حاليًا؛ لن يتم عرض أرقام وهمية.";}
 }
 loadDiscordReviews();
 loadDiscordSellers();
