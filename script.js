@@ -1,5 +1,5 @@
 // ضع رابط دعوة سيرفر Discord الحقيقي هنا بعد إنشائه.
-const DISCORD_INVITE_URL = "https://discord.com";
+const DISCORD_INVITE_URL = "https://discord.gg/j4zBP8hcqX";
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
