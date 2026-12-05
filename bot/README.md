@@ -1,6 +1,6 @@
 # MT Service Discord Activity Tracker
 
-The bot records seller message activity in Supabase. It stores message IDs and metadata only; it does not store message text.
+The bot records seller message counts and ticket activity in Supabase. It stores message IDs and metadata only; it does not read or store message text, so Message Content Intent is not needed.
 
 ## Setup
 
@@ -8,7 +8,6 @@ The bot records seller message activity in Supabase. It stores message IDs and m
 2. In Supabase SQL Editor, run `supabase/schema.sql`.
 3. Create a Discord application and bot, invite it to the MT Service server, and enable these privileged gateway intents in the Developer Portal:
    - Server Members Intent
-   - Message Content Intent
 4. Copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
 5. The MT Service defaults are `DISCORD_GUILD_ID=807954856743665685`, `SELLER_ROLE_ID=1558577666515533844`, and `TICKET_CATEGORY_IDS=1558577686451060756`. Adjust them in `.env` only if your Discord setup changes.
 6. Install and run with Node.js 20 or newer: `npm install`, then `npm start`.
