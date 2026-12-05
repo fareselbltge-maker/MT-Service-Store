@@ -108,3 +108,16 @@ function renderSellerActivityChart(points){
 loadDiscordReviews();
 loadDiscordSellers();
 loadSellerProfile();
+
+
+/* Premium pointer spotlight — lightweight and disabled for touch/reduced motion */
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+  const glowTargets=".service-card,.product-card,.delivery-card,.seller-card,.review-card";
+  document.addEventListener("pointermove",event=>{
+    const card=event.target.closest(glowTargets);
+    if(!card)return;
+    const rect=card.getBoundingClientRect();
+    card.style.setProperty("--mt-x",(event.clientX-rect.left)+"px");
+    card.style.setProperty("--mt-y",(event.clientY-rect.top)+"px");
+  },{passive:true});
+}
