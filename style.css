@@ -201,3 +201,31 @@
 .scroll-reveal:nth-of-type(3){transition-delay:.12s}
 .scroll-reveal:nth-of-type(4){transition-delay:.18s}
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;filter:none;transition:none}}
+
+
+/* Homepage scroll-reveal theme: each main section enters smoothly on scroll */
+.home-page main>.scroll-reveal{
+  opacity:0;
+  transform:translate3d(0,42px,0) scale(.985);
+  filter:blur(8px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;
+  will-change:opacity,transform,filter;
+}
+.home-page main>.scroll-reveal.visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  filter:blur(0);
+}
+.home-page .service-card.reveal,
+.home-page .review-ticker-wrap.reveal,
+.home-page .review-intro.reveal,
+.home-page .section-heading.reveal,
+.home-page .faq-list.reveal,
+.home-page .contact-panel.reveal{
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.home-page .service-card:nth-child(2){transition-delay:.08s}
+.home-page .service-card:nth-child(3){transition-delay:.16s}
+@media(prefers-reduced-motion:reduce){
+  .home-page main>.scroll-reveal{opacity:1;transform:none;filter:none;transition:none}
+}
