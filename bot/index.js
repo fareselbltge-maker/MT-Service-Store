@@ -55,7 +55,7 @@ async function openTicket(channel) {
         opened_at: new Date().toISOString(),
         status: "open"
       }),
-      prefer: "resolution=merge-duplicates,return=minimal"
+      prefer: "resolution=ignore-duplicates,return=minimal"
     });
   } catch (error) {
     console.error("Could not register ticket channel:", error.message);
