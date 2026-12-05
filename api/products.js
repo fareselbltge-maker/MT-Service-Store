@@ -20,7 +20,7 @@ const CATEGORY_PHOTOS = {
   nitro: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/688bbfec88fb6c55f8e87c0f_imgonline-com-ua-Resize-JSJAo2mDwZhTEs.webp",
   effects: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/688bbfec88fb6c55f8e87c0f_imgonline-com-ua-Resize-JSJAo2mDwZhTEs.webp",
   boost: "https://support.discord.com/hc/article_attachments/360049474152",
-  accounts: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+  accounts: "/assets/all-games-accounts.svg",
   robux: "https://tr.rbxcdn.com/180DAY-70b6a4a95f337d0c4cf5379cd51774e8/420/420/Image/Png/noFilter",
   visa: "https://static-ecapac.acer.com/media/wysiwyg/HK/payment_icons/Visa.jpg",
   credit: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=85",
