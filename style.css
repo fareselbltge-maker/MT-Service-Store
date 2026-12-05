@@ -140,3 +140,20 @@
 .dashboard-status-panel>p{font-size:11px;color:#7f8995;line-height:1.9;margin:0}.seller-level-note{margin-top:17px;padding:13px;border-radius:9px;background:#fff7f7;border:1px solid #f6e4e6}.seller-level-note b,.seller-level-note span{display:block}.seller-level-note b{font-size:11px;color:#b91e2a;margin-bottom:5px}.seller-level-note span{font-size:10px;color:#7f8995;line-height:1.8}.dashboard-footer-note{text-align:center;font-size:10px;color:#98a1ac;padding-top:15px}
 @media(max-width:850px){.seller-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-dashboard-lower{grid-template-columns:1fr}}
 @media(max-width:600px){.seller-profile-page{width:calc(100% - 20px);padding-top:14px}.seller-dashboard{padding:14px}.seller-dashboard-top h1{font-size:22px}.seller-identity-panel{align-items:flex-start;flex-direction:column;padding:14px}.seller-identity-panel .btn{width:100%}.seller-metric-grid{gap:9px}.seller-metric{padding:12px;min-height:130px}.seller-metric strong{font-size:22px}.seller-dashboard-lower{grid-template-columns:1fr}.dashboard-chart-panel,.dashboard-status-panel{padding:14px}}
+
+
+/* Restored MT animated theme */
+@keyframes mtAuraDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(22px,-18px,0) scale(1.12)}}
+@keyframes mtCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mtShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes mtSoftGlow{0%,100%{box-shadow:0 8px 28px #e3263610}50%{box-shadow:0 12px 36px #e3263620}}
+.products-hero,.deliveries-hero,.sellers-hero{position:relative;isolation:isolate}
+.products-hero:before,.deliveries-hero:before,.sellers-hero:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:8%;top:5%;border-radius:50%;background:#e3263620;filter:blur(42px);pointer-events:none;animation:mtAuraDrift 8s ease-in-out infinite}
+.products-hero:after,.deliveries-hero:after{animation:mtAuraDrift 10s ease-in-out infinite reverse}
+.product-card,.delivery-card,.seller-card,.service-card,.review-card{will-change:transform}
+.product-card,.delivery-card{animation:mtSoftGlow 7s ease-in-out infinite}
+.product-card:nth-child(2n),.delivery-card:nth-child(2n){animation-delay:-3.5s}
+.product-card:hover,.delivery-card:hover,.seller-card:hover,.service-card:hover,.review-card:hover{animation-play-state:paused}
+.seller-card:before,.service-card:before{animation:mtAuraDrift 9s ease-in-out infinite}
+.products-live i,.deliveries-live i{animation:pulse 1.8s infinite}
+@media(prefers-reduced-motion:reduce){.products-hero:before,.products-hero:after,.deliveries-hero:before,.deliveries-hero:after,.seller-card:before,.service-card:before,.product-card,.delivery-card{animation:none!important}}
