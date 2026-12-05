@@ -192,3 +192,12 @@
 .product-card,.delivery-card,.seller-card{animation:mtCardBob 5s ease-in-out infinite,mtGlowPulse 5s ease-in-out infinite!important}
 .product-card:nth-child(2n),.delivery-card:nth-child(2n),.seller-card:nth-child(2n){animation-delay:-2.5s!important}
 @media(max-width:600px){.review-ticker{height:300px}}
+
+
+/* Scroll reveal: sections fade in as they enter the viewport */
+.scroll-reveal{opacity:0;filter:blur(7px);transition:opacity .85s ease,filter .85s ease;will-change:opacity,filter}
+.scroll-reveal.visible{opacity:1;filter:blur(0)}
+.scroll-reveal:nth-of-type(2){transition-delay:.06s}
+.scroll-reveal:nth-of-type(3){transition-delay:.12s}
+.scroll-reveal:nth-of-type(4){transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;filter:none;transition:none}}
