@@ -8,7 +8,7 @@ const CATEGORIES = [
   { id: "credit", name: "Credit", channel: "1562807089422925954", icon: "◇", color: "#d97706" }
 ];
 
-const MONEY = /(?:[$€£¥₹]\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*(?:[$€£¥₹]|USD|US\\s*Dollars?|EUR|GBP|EGP|L\\.?E\\.?|جنيه(?:\\s*مصري)?|ج\\.?م\\.?|ريال(?:\\s*سعودي)?|SAR|AED|درهم(?:\\s*إماراتي)?|د\\.?إ\\.?))/i;
+const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*(?:[$€£¥₹]|USD|US\\s*Dollars?|EUR|GBP|EGP|L\\.?E\\.?|LE|جنيه(?:\\s*مصري)?|ج\\.?م\\.?|دولار(?:\\s*أمريكي)?|ريال(?:\\s*سعودي)?|SAR|AED|درهم(?:\\s*إماراتي)?|د\\.?إ\\.?))/i;
 
 function clean(value) {
   return String(value || "").replace(/<@!?\\d+>/g, "").replace(/\\s+/g, " ").trim();
