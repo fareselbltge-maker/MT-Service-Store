@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="منتجات MT Service وأسعارها المحدثة من Discord.">
+  <title>المنتجات | MT Service Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="products.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a class="active" href="products.html">المنتجات</a><a href="sellers.html">البائعون</a><a href="index.html#reviews">التقييمات</a><a class="nav-cta" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل معنا</a></nav>
+</div></header>
+<main class="products-page container">
+<section class="products-hero"><span class="products-kicker">MT SERVICE STORE / CATALOG</span><h1>اكتشف <span>منتجاتنا</span></h1><p>الأسعار والمنتجات تُقرأ مباشرة من قنوات Discord الخاصة بنا.</p>
+<div class="products-live"><i></i><span id="productsUpdated">جاري الاتصال بـ Discord...</span></div></section>
+<div class="products-toolbar"><label class="products-search"><span>⌕</span><input id="productSearch" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label><div class="products-filters" id="productFilters"><button class="filter-chip active" data-category="all">الكل</button><button class="filter-chip" data-category="nitro">Nitro</button><button class="filter-chip" data-category="effects">Effects</button><button class="filter-chip" data-category="boost">Boosts</button><button class="filter-chip" data-category="accounts">Accounts</button><button class="filter-chip" data-category="robux">Robux</button><button class="filter-chip" data-category="visa">Visa</button><button class="filter-chip" data-category="credit">Credit</button></div></div>
+<section class="products-grid" id="productsGrid" aria-live="polite"><div class="products-state">جاري تحميل المنتجات...</div></section>
+<section class="products-help"><div><span class="products-kicker">NEED HELP?</span><h2>مش لاقي اللي بتدور عليه؟</h2><p>تواصل مع فريق MT Service على Discord للاستفسار والطلب.</p></div><a href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل معنا ↗</a></section>
+</main>
+<footer class="site-footer"><div class="container footer-wrap"><a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a><p>© <span id="year"></span> MT Service Store. جميع الحقوق محفوظة.</p><a href="#" class="back-top">العودة للأعلى ↑</a></div></footer>
+<script src="script.js"></script><script src="products.js"></script>
+</body></html>
