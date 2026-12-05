@@ -14,13 +14,19 @@ const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\s*\d+(?:[.,]\d+)?|\d
 function clean(value) {
   return String(value || "").replace(/<@!?\d+>/g, "").replace(/\s+/g, " ").trim();
 }
-function escapeXml(value) {
-  return String(value || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&apos;" }[c]));
-}
-function fallbackArtwork(category, title) {
-  const label = escapeXml(title.slice(0, 30));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${category.color}"/><stop offset="1" stop-color="#171923"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="900" height="520" rx="34" fill="url(#g)"/><circle cx="720" cy="90" r="250" fill="url(#r)"/><circle cx="130" cy="470" r="260" fill="url(#r)"/><path d="M0 390 Q240 250 460 390 T900 330 V520 H0Z" fill="#fff" opacity=".08"/><text x="450" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="900" fill="#fff">${escapeXml(category.icon)}</text><text x="450" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">${label}</text><text x="450" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="#fff" opacity=".8">MT SERVICE STORE</text></svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+// Real photographic fallbacks for Discord posts that do not include their own image.
+const CATEGORY_PHOTOS = {
+  nitro: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=1200&q=85",
+  effects: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
+  boost: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85",
+  accounts: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
+  robux: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
+  visa: "https://images.unsplash.com/photo-155674 ?auto=format&fit=crop&w=1200&q=85",
+  credit: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
+  "post-prices": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+};
+function fallbackPhoto(category) {
+  return CATEGORY_PHOTOS[category.id] || CATEGORY_PHOTOS.accounts;
 }
 // Discord Components V2 uses nested component objects rather than embeds.
 // Walk every nested component so Text Display, Sections, Containers and Media Gallery work.
@@ -69,7 +75,7 @@ function parseMessage(message, category) {
   return {
     id: message.id, category: category.id, categoryName: category.name, icon: category.icon,
     name: title || category.name, description: detail.slice(0, 420),
-    price: uniquePrices.join(" · "), image: image || fallbackArtwork(category, title || category.name),
+    price: uniquePrices.join(" · "), image: image || fallbackPhoto(category),
     discordUrl: `https://discord.com/channels/${message.guild_id || process.env.DISCORD_GUILD_ID}/${category.channel}/${message.id}`,
     updatedAt: message.edited_timestamp || message.timestamp
   };
