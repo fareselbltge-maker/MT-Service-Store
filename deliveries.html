@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="آخر عمليات التسليم المنشورة في Discord من MT Service Store.">
+  <title>التسليمات | MT Service Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="deliveries.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a class="active" href="deliveries.html">التسليمات</a><a href="sellers.html">البائعون</a><a href="index.html#reviews">التقييمات</a><a class="nav-cta" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل معنا</a></nav>
+</div></header>
+<main class="container deliveries-page">
+  <section class="deliveries-hero"><span class="products-kicker">MT SERVICE / LIVE DELIVERIES</span><h1>سجل <span>التسليمات</span></h1><p>شوف آخر الطلبات والتسليمات المنشورة من فريقنا على Discord، بالصور والتفاصيل.</p><div class="deliveries-live"><i></i><span id="deliveriesUpdated">جاري الاتصال بـ Discord...</span></div></section>
+  <section class="deliveries-toolbar"><div><b id="deliveryCount">—</b><span> عملية تسليم</span></div><button id="refreshDeliveries" type="button">↻ تحديث الآن</button></section>
+  <section class="deliveries-grid" id="deliveriesGrid" aria-live="polite"><div class="deliveries-state">جاري تحميل التسليمات...</div></section>
+  <section class="deliveries-help"><div><h2>طلبك لسه متسلمش؟</h2><p>تواصل مع فريق الدعم لمتابعة طلبك.</p></div><a href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">دخول Discord ↗</a></section>
+</main>
+<footer class="site-footer"><div class="container footer-wrap"><a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a><p>© <span id="year"></span> MT Service Store. جميع الحقوق محفوظة.</p><a href="#" class="back-top">العودة للأعلى ↑</a></div></footer>
+<script src="script.js"></script><script src="deliveries.js"></script>
+</body></html>
