@@ -3,7 +3,7 @@ const searchInput=document.getElementById("productSearch");
 const filters=document.getElementById("productFilters");
 let allProducts=[],activeCategory="all";
 const safeText=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const renderPrice=value=>safeText(value).replace(/&lt;(a?):([A-Za-z0-9_]+):(\\d+)&gt;/g,(_,animated,name,id)=>'<img class="discord-price-emoji" src="https://cdn.discordapp.com/emojis/'+id+'.'+(animated?"gif":"png")+'" alt=":'+name+'" title=":'+name+'">');
+const renderPrice=value=>safeText(value).replace(/&lt;(a?):([A-Za-z0-9_]+):(\d+)&gt;/g,(_,animated,name,id)=>'<img class="discord-price-emoji" src="https://cdn.discordapp.com/emojis/'+id+'.'+(animated?"gif":"png")+'" alt=":'+name+'" title=":'+name+'">');
 function renderProducts(){
  if(!productsGrid)return;
  const term=(searchInput?.value||"").trim().toLowerCase();
