@@ -157,3 +157,22 @@
 .seller-card:before,.service-card:before{animation:mtAuraDrift 9s ease-in-out infinite}
 .products-live i,.deliveries-live i{animation:pulse 1.8s infinite}
 @media(prefers-reduced-motion:reduce){.products-hero:before,.products-hero:after,.deliveries-hero:before,.deliveries-hero:after,.seller-card:before,.service-card:before,.product-card,.delivery-card{animation:none!important}}
+
+
+/* MT motion refresh: visible ambient movement */
+@keyframes mtFloatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes mtGlowPulse{0%,100%{box-shadow:0 10px 28px #e3263610}50%{box-shadow:0 18px 42px #e3263630}}
+@keyframes mtAuraMove{0%,100%{transform:translate3d(0,0,0) scale(.92);opacity:.55}50%{transform:translate3d(-34px,22px,0) scale(1.2);opacity:1}}
+@keyframes mtLineShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.products-hero:before,.deliveries-hero:before,.sellers-hero:before{animation:mtAuraMove 7s ease-in-out infinite!important}
+.products-hero:after,.deliveries-hero:after,.sellers-hero:after{animation:mtAuraMove 9s ease-in-out infinite reverse!important}
+.product-card,.delivery-card{animation:mtFloatCard 5.5s ease-in-out infinite,mtGlowPulse 5.5s ease-in-out infinite!important}
+.product-card:nth-child(2n),.delivery-card:nth-child(2n){animation-delay:-2.75s!important}
+.product-card:nth-child(3n),.delivery-card:nth-child(3n){animation-delay:-1.8s!important}
+.product-card:hover,.delivery-card:hover{animation-play-state:paused!important}
+.seller-card{animation:mtFloatCard 6s ease-in-out infinite}
+.seller-card:nth-child(2n){animation-delay:-3s}
+.review-ticker-track{animation:reviewScroll var(--review-duration,30s) linear infinite!important;will-change:transform}
+.review-ticker:hover .review-ticker-track,.review-ticker:focus-within .review-ticker-track{animation-play-state:running!important}
+.review-ticker{mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+@media(prefers-reduced-motion:reduce){.product-card,.delivery-card,.seller-card,.products-hero:before,.deliveries-hero:before,.sellers-hero:before,.review-ticker-track{animation:none!important}}
