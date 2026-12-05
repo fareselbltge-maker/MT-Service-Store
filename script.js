@@ -36,7 +36,7 @@ async function loadDiscordReviews(){
     if(!response.ok)throw new Error("reviews unavailable");
     const reviews=await response.json();
     if(!Array.isArray(reviews)||!reviews.length){host.innerHTML='<div class="review-empty">لسه مفيش تقييمات منشورة. كن أول من يشارك رأيه على Discord.</div>';return;}
-    const cards=reviews.map(item=>`<article class="discord-review"><div class="discord-review-top"><img class="discord-review-avatar" src="${escapeHtml(item.avatar)}" alt="" loading="lazy"><div class="discord-review-user">${escapeHtml(item.username)}<small class="discord-review-date">${escapeHtml(item.date)}</small></div><span class="discord-review-stars">★★★★★</span></div><p class="discord-review-message">${escapeHtml(item.message)}</p></article>`).join("");
+    const cards=reviews.map(item=>`<article class="discord-review"><div class="discord-review-top"><img class="discord-review-avatar" src="${escapeHtml(item.avatar)}" alt="" loading="lazy"><div class="discord-review-user">${escapeHtml(item.username)}<small class="discord-review-date">${escapeHtml(item.date)}</small></div><span class="discord-review-stars">DISCORD</span></div><p class="discord-review-message">${escapeHtml(item.message)}</p></article>`).join("");
     host.innerHTML='<div class="review-ticker-track">'+cards+cards+'</div>';
     const track=host.querySelector(".review-ticker-track");
     track.style.setProperty("--review-duration",Math.max(24,reviews.length*7)+"s");
