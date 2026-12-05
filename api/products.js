@@ -17,7 +17,7 @@ function clean(value) {
 // Real photographic fallbacks for Discord posts that do not include their own image.
 const CATEGORY_PHOTOS = {
   // Category-specific artwork: official/product imagery rather than unrelated stock photos.
-  nitro: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/68888f017bef66840aa37d14_Nitro-bg.png",
+  nitro: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/688bbfec88fb6c55f8e87c0f_imgonline-com-ua-Resize-JSJAo2mDwZhTEs.webp",
   effects: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/688bbfec88fb6c55f8e87c0f_imgonline-com-ua-Resize-JSJAo2mDwZhTEs.webp",
   boost: "https://support.discord.com/hc/article_attachments/360049474152",
   accounts: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
