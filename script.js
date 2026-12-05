@@ -1,5 +1,5 @@
 /* MT premium preloader */
-(()=>{const loader=document.getElementById("mtLoader");if(!loader)return;let closed=false;const close=()=>{if(closed)return;closed=true;loader.classList.add("is-hidden");document.body.classList.remove("mt-loading");setTimeout(()=>loader.remove(),750);};window.addEventListener("load",()=>setTimeout(close,650),{once:true});setTimeout(close,5000);})();
+(()=>{const loader=document.getElementById("mtLoader");if(!loader)return;let closed=false;const close=()=>{if(closed)return;closed=true;loader.classList.add("is-hidden");document.body.classList.remove("mt-loading");setTimeout(()=>loader.remove(),750);};window.addEventListener("load",()=>setTimeout(close,1100),{once:true});setTimeout(close,5000);})();
 const DISCORD_INVITE_URL = "https://discord.gg/j4zBP8hcqX";
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
