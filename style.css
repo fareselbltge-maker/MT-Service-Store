@@ -36,3 +36,29 @@
 @media(max-width:850px){.review-layout{grid-template-columns:1fr;gap:25px}.review-intro,.review-ticker-wrap{grid-column:1;grid-row:auto}.seller-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.review-ticker{height:300px}.seller-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.review-ticker-track{animation:none!important}}
+
+/* Premium seller showcase with a soft red aura */
+.sellers-hero{position:relative;isolation:isolate;padding:76px 20px 45px;margin-top:24px;border:1px solid #f7dfe2;border-radius:30px;background:radial-gradient(ellipse at 50% 0%,#ffe5e8 0%,#fff 58%);overflow:hidden}
+.sellers-hero:before,.sellers-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.sellers-hero:before{width:190px;height:190px;right:-80px;top:-90px;background:#e3263614;box-shadow:0 0 70px 35px #e3263614}
+.sellers-hero:after{width:160px;height:160px;left:-65px;bottom:-95px;background:#e3263612;box-shadow:0 0 65px 35px #e3263612}
+.sellers-hero .eyebrow{justify-content:center}
+.sellers-hero h1{position:relative;letter-spacing:-1px}
+.sellers-hero h1 span{text-shadow:0 5px 22px #e3263625}
+.sellers-hero p{max-width:520px;margin:0 auto}
+.seller-grid{padding-top:35px;gap:24px}
+.seller-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f3dfe1;border-radius:24px;padding:30px 22px 26px;background:linear-gradient(150deg,#fff 45%,#fff8f8);box-shadow:0 8px 28px #a91c2910;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.seller-card:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;top:-95px;right:calc(50% - 85px);border-radius:50%;background:#e3263620;filter:blur(35px);opacity:.55;transition:opacity .35s,transform .5s}
+.seller-card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,#e3263655,transparent 35%,#e3263625 75%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.5}
+.seller-card:hover{transform:translateY(-9px) scale(1.015);border-color:#e9a4ab;box-shadow:0 18px 45px #e3263625,0 0 28px #e3263614}
+.seller-card:hover:before{opacity:1;transform:scale(1.45)}
+.seller-avatar{position:relative;width:88px;height:88px;padding:4px;border:2px solid #e32636;background:#fff;box-shadow:0 0 0 6px #e3263610,0 8px 24px #e3263625;transition:transform .35s,box-shadow .35s}
+.seller-card:hover .seller-avatar{transform:scale(1.07);box-shadow:0 0 0 8px #e3263614,0 0 28px #e3263650}
+.seller-card h3{font-size:17px;margin:8px 0 5px}
+.seller-tag{border:1px solid #f3c5ca;box-shadow:0 4px 13px #e3263610;letter-spacing:.3px}
+.seller-card p{font-size:12px;margin:13px 0 17px}
+.seller-card a{padding:9px 17px;border:1px solid #f0c5ca;border-radius:10px;background:#fff7f8;transition:background .2s,color .2s,box-shadow .2s}
+.seller-card a:hover{background:var(--red);color:#fff;box-shadow:0 7px 18px #e3263633}
+.review-ticker:hover .review-ticker-track,.review-ticker:focus-within .review-ticker-track{animation-play-state:paused!important}
+.review-ticker{cursor:default}
+@media(prefers-reduced-motion:reduce){.seller-card,.seller-avatar{transition:none!important}}
