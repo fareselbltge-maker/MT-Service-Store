@@ -27,3 +27,31 @@ const revealObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+async function loadDiscordReviews(){
+  const host=document.getElementById("reviewTicker");
+  if(!host)return;
+  try{
+    const response=await fetch("/api/reviews");
+    if(!response.ok)throw new Error("reviews unavailable");
+    const reviews=await response.json();
+    if(!Array.isArray(reviews)||!reviews.length){host.innerHTML='<div class="review-empty">لسه مفيش تقييمات منشورة. كن أول من يشارك رأيه على Discord.</div>';return;}
+    const cards=reviews.map(item=>`<article class="discord-review"><div class="discord-review-top"><img class="discord-review-avatar" src="${escapeHtml(item.avatar)}" alt="" loading="lazy"><div class="discord-review-user">${escapeHtml(item.username)}<small class="discord-review-date">${escapeHtml(item.date)}</small></div><span class="discord-review-stars">★★★★★</span></div><p class="discord-review-message">${escapeHtml(item.message)}</p></article>`).join("");
+    host.innerHTML='<div class="review-ticker-track">'+cards+cards+'</div>';
+    const track=host.querySelector(".review-ticker-track");
+    track.style.setProperty("--review-duration",Math.max(24,reviews.length*7)+"s");
+  }catch(error){host.innerHTML='<div class="review-empty">تعذر تحميل التقييمات حاليًا. تأكد من إعداد Discord Bot على الموقع.</div>';}
+}
+async function loadDiscordSellers(){
+  const host=document.getElementById("sellerGrid");
+  if(!host)return;
+  try{
+    const response=await fetch("/api/sellers");
+    if(!response.ok)throw new Error("sellers unavailable");
+    const sellers=await response.json();
+    if(!Array.isArray(sellers)||!sellers.length){host.innerHTML='<div class="review-empty">لم يتم العثور على أعضاء برتبة البائع حتى الآن.</div>';return;}
+    host.innerHTML=sellers.map(seller=>`<article class="seller-card"><img class="seller-avatar" src="${escapeHtml(seller.avatar)}" alt="" loading="lazy"><h3>${escapeHtml(seller.username)}</h3><span class="seller-tag">MT Seller</span><p>بائع معتمد في مجتمع MT Service</p><a href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a></article>`).join("");
+  }catch(error){host.innerHTML='<div class="review-empty">تعذر تحميل قائمة البائعين. تأكد من إعداد Discord Bot على الموقع.</div>';}
+}
+loadDiscordReviews();
+loadDiscordSellers();
