@@ -100,24 +100,3 @@ function renderSellerActivityChart(points){
 loadDiscordReviews();
 loadDiscordSellers();
 loadSellerProfile();
-
-/* Pause the review marquee whenever the pointer is over it, then resume on exit. */
-const reviewTicker = document.getElementById("reviewTicker");
-if (reviewTicker) {
-  reviewTicker.addEventListener("pointerenter", () => {
-    const track = reviewTicker.querySelector(".review-ticker-track");
-    if (track) track.style.animationPlayState = "paused";
-  });
-  reviewTicker.addEventListener("pointerleave", () => {
-    const track = reviewTicker.querySelector(".review-ticker-track");
-    if (track) track.style.animationPlayState = "running";
-  });
-  reviewTicker.addEventListener("focusin", () => {
-    const track = reviewTicker.querySelector(".review-ticker-track");
-    if (track) track.style.animationPlayState = "paused";
-  });
-  reviewTicker.addEventListener("focusout", () => {
-    const track = reviewTicker.querySelector(".review-ticker-track");
-    if (track) track.style.animationPlayState = "running";
-  });
-}
