@@ -7,3 +7,7 @@
 .products-grid .product-card:nth-child(3n){animation-delay:-1.8s}
 .product-art img{transition:transform .7s ease}
 .product-card:hover .product-art img{transform:scale(1.08)}
+
+/* Force visible product motion */
+.products-grid .product-card{animation:mtCardBob 5s ease-in-out infinite,mtGlowPulse 5s ease-in-out infinite!important}
+.products-grid .product-card:nth-child(2n){animation-delay:-2.5s!important}
