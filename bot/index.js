@@ -1,7 +1,7 @@
 require("dotenv").config();
 const { Client, GatewayIntentBits, ChannelType } = require("discord.js");
 
-const required = ["DISCORD_BOT_TOKEN", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SELLER_ROLE_ID"];
+const required = ["DISCORD_BOT_TOKEN", "DISCORD_GUILD_ID", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SELLER_ROLE_ID"];
 for (const key of required) {
   if (!process.env[key]) {
     console.error(`Missing required environment variable: ${key}`);
@@ -12,7 +12,7 @@ for (const key of required) {
 const supabaseUrl = process.env.SUPABASE_URL.replace(/\/$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const sellerRoleId = process.env.SELLER_ROLE_ID;
-const guildId = process.env.DISCORD_GUILD_ID || "";
+const guildId = process.env.DISCORD_GUILD_ID;
 const ticketCategoryIds = new Set((process.env.TICKET_CATEGORY_IDS || "").split(",").map(x => x.trim()).filter(Boolean));
 const ticketPrefixes = (process.env.TICKET_CHANNEL_PREFIXES || "ticket-,support-").split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
 
