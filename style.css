@@ -283,3 +283,30 @@ main{animation:mtPageEnter .75s cubic-bezier(.2,.75,.25,1) both}
 .faq-list details[open]{background:#fffafa;box-shadow:0 9px 24px #e326360c}
 ::selection{background:#e3263626;color:#8f1020}
 @media(prefers-reduced-motion:reduce){main{animation:none!important}.products-grid .product-card,.deliveries-grid .delivery-card{animation:none!important}.btn:hover,.product-order:hover,.products-help>a:hover,.deliveries-help>a:hover,.nav-cta:hover{transform:none}}
+
+
+/* MT premium loading screen */
+body.mt-loading{overflow:hidden}
+.mt-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 42%,#fff5f5 0,#fff 48%,#fff 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.mt-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.mt-loader-orbit{width:92px;height:92px;display:grid;place-items:center;position:relative;border:2px solid #f5d9dc;border-top-color:#e32636;border-right-color:#e32636;border-radius:50%;animation:mtLoaderSpin 1.15s linear infinite;box-shadow:0 12px 35px #e3263618}
+.mt-loader-mark{width:62px;height:62px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#f13a49,#bd1728);color:#fff;font-size:23px;font-weight:900;letter-spacing:-1px;box-shadow:0 9px 24px #e3263640;animation:mtLoaderPulse 1.8s ease-in-out infinite}
+.mt-loader-name{font-size:23px;font-weight:900;direction:ltr;letter-spacing:-.7px;color:#191919}
+.mt-loader-name b{color:#e32636}
+.mt-loader-caption{font-size:11px;color:#999;font-weight:700}
+.mt-loader-progress{width:116px;height:3px;overflow:hidden;border-radius:9px;background:#f3e1e3;margin-top:5px}
+.mt-loader-progress i{display:block;width:40%;height:100%;border-radius:9px;background:#e32636;animation:mtLoaderProgress 1.25s ease-in-out infinite}
+@keyframes mtLoaderSpin{to{transform:rotate(360deg)}}
+@keyframes mtLoaderPulse{50%{transform:scale(.94);box-shadow:0 5px 16px #e3263628}}
+@keyframes mtLoaderProgress{from{transform:translateX(-130%)}to{transform:translateX(290%)}}
+
+/* Discord-role-backed verified seller badges */
+.verified-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid #b9e8d0;border-radius:999px;background:linear-gradient(135deg,#f0fff7,#e5f8ee);color:#16834c;font-size:10px;font-weight:900;white-space:nowrap;vertical-align:middle}
+.verified-badge svg{width:13px;height:13px;flex:none}
+.seller-name-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.seller-name-row h3{margin:0}
+.seller-identity-main .verified-badge{margin-bottom:5px}
+.podium-identity{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.podium-identity h3{margin:0}
+.leaderboard-person .verified-badge{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.mt-loader-orbit,.mt-loader-mark,.mt-loader-progress i{animation:none}.mt-loader{transition:none}}
