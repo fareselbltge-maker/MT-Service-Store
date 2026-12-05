@@ -1,3 +1,5 @@
+/* MT premium preloader */
+(()=>{const loader=document.getElementById("mtLoader");if(!loader)return;let closed=false;const close=()=>{if(closed)return;closed=true;loader.classList.add("is-hidden");document.body.classList.remove("mt-loading");setTimeout(()=>loader.remove(),750);};window.addEventListener("load",()=>setTimeout(close,650),{once:true});setTimeout(close,5000);})();
 const DISCORD_INVITE_URL = "https://discord.gg/j4zBP8hcqX";
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -35,6 +37,7 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach(element => element.classList.add("visible"));
 }
 document.querySelectorAll("main .reveal").forEach(element => element.classList.add("visible"));
+const verifiedBadge = () => '<span class="verified-badge" title="تم التحقق من رتبة البائع في Discord"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.2 9.8 2l2-.1.8 1.8 1.5 1.2-.5 2 .5 2-1.5 1.2-.8 1.8-2-.1L8 14.8l-1.8-.9-2 .1-.8-1.8L1.9 11l.5-2-.5-2 1.5-1.2.8-1.8 2 .1L8 1.2Z" fill="currentColor"/><path d="m4.8 8.1 2.1 2.1 4.3-4.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> بائع موثّق</span>';
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 async function loadDiscordReviews(){
   const host=document.getElementById("reviewTicker");
@@ -58,7 +61,7 @@ async function loadDiscordSellers(){
     if(!response.ok)throw new Error("sellers unavailable");
     const sellers=await response.json();
     if(!Array.isArray(sellers)||!sellers.length){host.innerHTML='<div class="review-empty">لم يتم العثور على أعضاء برتبة البائع حتى الآن.</div>';return;}
-    host.innerHTML=sellers.map(seller=>'<article class="seller-card"><img class="seller-avatar" src="'+escapeHtml(seller.avatar)+'" alt="" loading="lazy"><h3>'+escapeHtml(seller.username)+'</h3><span class="seller-tag">MT Seller</span><p>بائع معتمد في مجتمع MT Service</p><a class="seller-profile-link" href="seller.html?id='+encodeURIComponent(seller.id)+'">عرض الملف الشخصي ↗</a></article>').join("");
+    host.innerHTML=sellers.map(seller=>'<article class="seller-card"><img class="seller-avatar" src="'+escapeHtml(seller.avatar)+'" alt="" loading="lazy"><div class="seller-name-row"><h3>'+escapeHtml(seller.username)+'</h3>'+(seller.verified?verifiedBadge():'')+'</div><p>بائع معتمد في مجتمع MT Service</p><a class="seller-profile-link" href="seller.html?id='+encodeURIComponent(seller.id)+'">عرض الملف الشخصي ↗</a></article>').join("");
   }catch(error){host.innerHTML='<div class="review-empty">تعذر تحميل قائمة البائعين. تأكد من إعداد Discord Bot على الموقع.</div>';}
 }
 async function loadSellerProfile(){
@@ -72,7 +75,7 @@ async function loadSellerProfile(){
   document.title=seller.username+" | MT Service Store";
   host.innerHTML=`<section class="seller-dashboard">
    <div class="seller-dashboard-top"><div><span class="dashboard-kicker">MT SERVICE STORE / SELLER INSIGHTS</span><h1>لوحة أداء البائع</h1><p>ملخص نشاط البائع وتفاعله داخل مجتمع MT Service.</p></div><a class="dashboard-back" href="sellers.html">كل البائعين ←</a></div>
-   <section class="seller-identity-panel"><div class="seller-identity-main"><img src="${escapeHtml(seller.avatar)}" class="dashboard-avatar" alt=""><div><span class="seller-tag">✓ بائع معتمد</span><h2>${escapeHtml(seller.username)}</h2><p>@${escapeHtml(seller.discordUsername||seller.username)}</p></div></div><a class="btn btn-primary" href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a></section>
+   <section class="seller-identity-panel"><div class="seller-identity-main"><img src="${escapeHtml(seller.avatar)}" class="dashboard-avatar" alt=""><div>${seller.verified?verifiedBadge():'<span class="seller-tag">MT Seller</span>'}<h2>${escapeHtml(seller.username)}</h2><p>@${escapeHtml(seller.discordUsername||seller.username)}</p></div></div><a class="btn btn-primary" href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer">تواصل عبر Discord ↗</a></section>
    <div class="dashboard-section-title"><div><h2>ملخص الأداء</h2><p>الأرقام الفعلية المسجلة من Discord.</p></div><span class="dashboard-period">من بداية التتبع</span></div>
    <section class="seller-metric-grid">
     <article class="seller-metric"><span class="metric-icon">✉</span><p>رسائل السيرفر</p><strong data-stat="serverMessages">—</strong><small>رسائل مسجلة للبائع</small></article>
