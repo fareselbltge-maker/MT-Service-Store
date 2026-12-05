@@ -1,0 +1,16 @@
+{
+  "name": "mt-service-discord-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord activity tracker for MT Service Store seller analytics",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3"
+  }
+}
