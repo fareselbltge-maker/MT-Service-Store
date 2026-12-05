@@ -176,3 +176,19 @@
 .review-ticker:hover .review-ticker-track,.review-ticker:focus-within .review-ticker-track{animation-play-state:running!important}
 .review-ticker{mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 @media(prefers-reduced-motion:reduce){.product-card,.delivery-card,.seller-card,.products-hero:before,.deliveries-hero:before,.sellers-hero:before,.review-ticker-track{animation:none!important}}
+
+
+/* Definitive motion pass */
+@keyframes mtReviewRoll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-50%,0)}}
+@keyframes mtCardBob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-8px,0)}}
+@keyframes mtAuraSweep{0%,100%{transform:translate(0,0) scale(.85);opacity:.35}50%{transform:translate(-45px,28px) scale(1.25);opacity:.9}}
+.review-ticker{height:330px;overflow:hidden}
+.review-ticker-track{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%;height:max-content;animation:mtReviewRoll var(--review-duration,24s) linear infinite!important;animation-play-state:running!important;will-change:transform}
+.review-ticker:hover .review-ticker-track,.review-ticker:focus-within .review-ticker-track{animation-play-state:running!important}
+.service-grid .service-card{animation:mtCardBob 6s ease-in-out infinite}
+.service-grid .service-card:nth-child(2){animation-delay:-2s}
+.service-grid .service-card:nth-child(3){animation-delay:-4s}
+.products-hero:after,.deliveries-hero:after,.sellers-hero:before{animation:mtAuraSweep 6s ease-in-out infinite!important}
+.product-card,.delivery-card,.seller-card{animation:mtCardBob 5s ease-in-out infinite,mtGlowPulse 5s ease-in-out infinite!important}
+.product-card:nth-child(2n),.delivery-card:nth-child(2n),.seller-card:nth-child(2n){animation-delay:-2.5s!important}
+@media(max-width:600px){.review-ticker{height:300px}}
