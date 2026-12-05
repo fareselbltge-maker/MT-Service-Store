@@ -255,3 +255,31 @@
 .home-page #services.visible .service-card{opacity:1;transform:translateY(0)}
 .home-page #services.visible .service-card:nth-child(2){transition-delay:.12s}
 .home-page #services.visible .service-card:nth-child(3){transition-delay:.24s}
+
+
+/* MT Service — premium motion layer */
+@keyframes mtPageEnter{from{opacity:0;translate:0 12px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes mtCardBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes mtGlowPulse{0%,100%{filter:drop-shadow(0 5px 10px #e3263600)}50%{filter:drop-shadow(0 9px 16px #e3263618)}}
+@keyframes mtShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+main{animation:mtPageEnter .75s cubic-bezier(.2,.75,.25,1) both}
+.btn,.product-order,.products-help>a,.deliveries-help>a,.nav-cta,.filter-chip,.text-link{position:relative;isolation:isolate;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background-color .28s,border-color .28s}
+.btn:hover,.product-order:hover,.products-help>a:hover,.deliveries-help>a:hover,.nav-cta:hover{transform:translateY(-3px) scale(1.015)}
+.btn:after,.product-order:after,.products-help>a:after,.deliveries-help>a:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff45 48%,transparent 72%);background-size:220% 100%;opacity:0;transition:opacity .2s}
+.btn:hover:after,.product-order:hover:after,.products-help>a:hover:after,.deliveries-help>a:hover:after{opacity:1;animation:mtShine 1.1s ease}
+.service-card,.product-card,.delivery-card,.seller-card,.review-card,.seller-metric,.seller-identity-panel,.dashboard-chart-panel,.dashboard-status-panel{position:relative;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.service-card:before,.product-card:before,.delivery-card:before,.seller-card:before,.review-card:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--mt-x,50%) var(--mt-y,50%),#e3263610,transparent 70%);opacity:0;transition:opacity .3s}
+.service-card:hover:before,.product-card:hover:before,.delivery-card:hover:before,.seller-card:hover:before,.review-card:hover:before{opacity:1}
+.service-card:hover,.delivery-card:hover,.review-card:hover{transform:translateY(-7px) scale(1.008)}
+.site-header{transition:box-shadow .3s,background .3s}
+.site-header:has(+ main){box-shadow:0 5px 22px #1a101008}
+.brand-mark{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08);box-shadow:0 10px 28px #e3263655}
+.floating-card{transition:box-shadow .3s,translate .3s}
+.floating-card:hover{translate:0 -6px;box-shadow:0 20px 50px #e3263620}
+.service-image img,.product-art img,.delivery-images img{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .5s}
+.service-card:hover .service-image img,.product-card:hover .product-art img{transform:scale(1.07)}
+.faq-list details{transition:background .25s,border-color .25s,box-shadow .25s}
+.faq-list details[open]{background:#fffafa;box-shadow:0 9px 24px #e326360c}
+::selection{background:#e3263626;color:#8f1020}
+@media(prefers-reduced-motion:reduce){main{animation:none!important}.products-grid .product-card,.deliveries-grid .delivery-card{animation:none!important}.btn:hover,.product-order:hover,.products-help>a:hover,.deliveries-help>a:hover,.nav-cta:hover{transform:none}}
