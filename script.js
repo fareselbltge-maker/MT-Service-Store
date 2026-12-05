@@ -18,36 +18,22 @@ document.querySelectorAll(".discord-link, .order-link").forEach(link => {
 });
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
-const revealTargets = ".reveal, .scroll-reveal";
-const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" }) : null;
-
-function prepareScrollReveal(root = document) {
-  const pageSections = root.querySelectorAll ? root.querySelectorAll("main > section, main > .products-toolbar, main .seller-grid, main .seller-dashboard") : [];
-  pageSections.forEach(element => element.classList.add("scroll-reveal"));
-  const targets = [];
-  if (root.matches && root.matches(revealTargets)) targets.push(root);
-  if (root.querySelectorAll) targets.push(...root.querySelectorAll(revealTargets));
-  targets.forEach(element => {
-    if (!revealObserver) element.classList.add("visible");
-    else revealObserver.observe(element);
-  });
+/* Reliable homepage scroll reveal */
+const revealElements = document.querySelectorAll("main > section.scroll-reveal");
+if ("IntersectionObserver" in window) {
+  const pageRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -45px 0px" });
+  revealElements.forEach(element => pageRevealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
 }
-prepareScrollReveal();
-const revealMutationObserver = "MutationObserver" in window ? new MutationObserver(records => {
-  records.forEach(record => record.addedNodes.forEach(node => {
-    if (node.nodeType === 1) prepareScrollReveal(node);
-  }));
-}) : null;
-if (revealMutationObserver && document.querySelector("main")) {
-  revealMutationObserver.observe(document.querySelector("main"), { childList: true, subtree: true });
-}
+document.querySelectorAll("main .reveal").forEach(element => element.classList.add("visible"));
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 async function loadDiscordReviews(){
   const host=document.getElementById("reviewTicker");
