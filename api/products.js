@@ -21,17 +21,49 @@ function fallbackArtwork(category, title) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${category.color}"/><stop offset="1" stop-color="#171923"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="900" height="520" rx="34" fill="url(#g)"/><circle cx="720" cy="90" r="250" fill="url(#r)"/><circle cx="130" cy="470" r="260" fill="url(#r)"/><path d="M0 390 Q240 250 460 390 T900 330 V520 H0Z" fill="#fff" opacity=".08"/><text x="450" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="112" font-weight="900" fill="#fff">${escapeXml(category.icon)}</text><text x="450" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#fff">${label}</text><text x="450" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="#fff" opacity=".8">MT SERVICE STORE</text></svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
+// Discord Components V2 uses nested component objects rather than embeds.
+// Walk every nested component so Text Display, Sections, Containers and Media Gallery work.
+function readComponents(components = []) {
+  const texts = [];
+  const images = [];
+  const visit = component => {
+    if (!component || typeof component !== "object") return;
+    if (typeof component.content === "string") texts.push(clean(component.content));
+    if (typeof component.label === "string") texts.push(clean(component.label));
+    if (typeof component.description === "string") texts.push(clean(component.description));
+
+    // Thumbnail (type 11) and Media Gallery (type 12) media objects.
+    const mediaUrl = component.media?.url || component.media?.proxy_url;
+    if (mediaUrl) images.push(mediaUrl);
+    for (const item of component.items || []) {
+      const itemUrl = item?.media?.url || item?.media?.proxy_url || item?.url;
+      if (itemUrl) images.push(itemUrl);
+      if (item?.description) texts.push(clean(item.description));
+    }
+    if (component.url && component.type === 12) images.push(component.url);
+
+    if (component.accessory) visit(component.accessory);
+    if (Array.isArray(component.components)) component.components.forEach(visit);
+  };
+  components.forEach(visit);
+  return { texts: texts.filter(Boolean), images: images.filter(Boolean) };
+}
+
 function parseMessage(message, category) {
   const embed = message.embeds?.[0] || {};
+  const componentData = readComponents(message.components || []);
   const fields = (embed.fields || []).map(f => [clean(f.name), clean(f.value)].filter(Boolean).join(": "));
   const description = clean(embed.description);
   const content = clean(message.content);
-  const title = clean(embed.title) || content.split(/\\n|\\r/)[0]?.slice(0, 90) || category.name;
-  const detail = [description, ...fields, clean(content.split(/\\n|\\r/).slice(1).join(" "))].filter(Boolean).join(" · ");
-  const combined = [title, description, ...fields, content].join(" ");
-  const priceMatch = combined.match(MONEY);
+  const componentText = componentData.texts.join(" · ");
+  const allText = [content, clean(embed.title), description, ...fields, componentText].filter(Boolean).join("\n");
+  const lines = allText.split(/\n|·/).map(clean).filter(Boolean);
+  const title = clean(embed.title) || lines[0]?.slice(0, 90) || category.name;
+  const detail = [description, ...fields, ...lines.filter(line => line !== title)].filter(Boolean).join(" · ");
+  const priceMatch = allText.match(MONEY);
   if (!priceMatch) return null;
-  const image = embed.image?.url || embed.thumbnail?.url || message.attachments?.find(a => a.content_type?.startsWith("image/"))?.url || null;
+  const attachmentImage = message.attachments?.find(a => a.content_type?.startsWith("image/"))?.url;
+  const image = embed.image?.url || embed.thumbnail?.url || componentData.images[0] || attachmentImage || null;
   return {
     id: message.id, category: category.id, categoryName: category.name, icon: category.icon,
     name: title || category.name, description: detail.slice(0, 420),
@@ -54,7 +86,7 @@ module.exports = async (req, res) => {
       if (!response.ok) throw new Error(`Discord channel ${category.channel} returned ${response.status}`);
       const messages = await response.json();
       return messages
-        .filter(m => !m.author?.bot || m.embeds?.length || m.attachments?.length)
+        .filter(m => !m.author?.bot || m.embeds?.length || m.attachments?.length || m.components?.length)
         .map(m => parseMessage({ ...m, guild_id: guildId }, category))
         .filter(Boolean);
     }));
