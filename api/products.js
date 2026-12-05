@@ -8,7 +8,7 @@ const CATEGORIES = [
   { id: "credit", name: "Credit", channel: "1562807089422925954", icon: "◇", color: "#d97706" }
 ];
 
-const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*(?:[$€£¥₹]|USD|US\\s*Dollars?|EUR|GBP|EGP|L\\.?E\\.?|LE|جنيه(?:\\s*مصري)?|ج\\.?م\\.?|دولار(?:\\s*أمريكي)?|ريال(?:\\s*سعودي)?|SAR|AED|درهم(?:\\s*إماراتي)?|د\\.?إ\\.?))/i;
+const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*(?:<a?:[A-Za-z0-9_]+:\\d+>|[$€£¥₹]|USD|US\\s*Dollars?|EUR|GBP|EGP|L\\.?E\\.?|LE|جنيه(?:\\s*مصري)?|ج\\.?م\\.?|دولار(?:\\s*أمريكي)?|ريال(?:\\s*سعودي)?|SAR|AED|درهم(?:\\s*إماراتي)?|د\\.?إ\\.?))/i;
 
 function clean(value) {
   return String(value || "").replace(/<@!?\\d+>/g, "").replace(/\\s+/g, " ").trim();
@@ -60,14 +60,15 @@ function parseMessage(message, category) {
   const lines = allText.split(/\n|·/).map(clean).filter(Boolean);
   const title = clean(embed.title) || lines[0]?.slice(0, 90) || category.name;
   const detail = [description, ...fields, ...lines.filter(line => line !== title)].filter(Boolean).join(" · ");
-  const priceMatch = allText.match(MONEY);
-  if (!priceMatch) return null;
+  const priceMatches = [...allText.matchAll(new RegExp(MONEY.source, "gi"))].map(match => clean(match[0]));
+  const uniquePrices = [...new Set(priceMatches)];
+  if (!uniquePrices.length) return null;
   const attachmentImage = message.attachments?.find(a => a.content_type?.startsWith("image/"))?.url;
   const image = embed.image?.url || embed.thumbnail?.url || componentData.images[0] || attachmentImage || null;
   return {
     id: message.id, category: category.id, categoryName: category.name, icon: category.icon,
     name: title || category.name, description: detail.slice(0, 420),
-    price: clean(priceMatch[0]), image: image || fallbackArtwork(category, title || category.name),
+    price: uniquePrices.join(" · "), image: image || fallbackArtwork(category, title || category.name),
     discordUrl: `https://discord.com/channels/${message.guild_id || process.env.DISCORD_GUILD_ID}/${category.channel}/${message.id}`,
     updatedAt: message.edited_timestamp || message.timestamp
   };
