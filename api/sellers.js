@@ -21,12 +21,20 @@ module.exports = async (req, res) => {
       if (batch.length < 1000) break;
       after = batch[batch.length - 1].user.id;
     }
-    const sellers = members.filter(member => member.roles?.includes(SELLER_ROLE_ID)).map(member => ({
-      username: member.nick || member.user.global_name || member.user.username,
-      avatar: member.user.avatar
-        ? `https://cdn.discordapp.com/avatars/${member.user.id}/${member.user.avatar}.png?size=160`
-        : `https://cdn.discordapp.com/embed/avatars/${Number(member.user.discriminator || 0) % 5}.png`
-    }));
+    const sellers = members
+      .filter(member => member.roles?.includes(SELLER_ROLE_ID))
+      .map(member => {
+        const user = member.user;
+        const defaultAvatar = Number((BigInt(user.id) >> 22n) % 6n);
+        return {
+          id: user.id,
+          username: member.nick || user.global_name || user.username,
+          discordUsername: user.username,
+          avatar: user.avatar
+            ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.webp?size=256`
+            : `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`
+        };
+      });
     return res.status(200).json(sellers);
   } catch (error) {
     return res.status(500).json({ error: "Unexpected Discord API error" });
