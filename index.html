@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090812">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="MT Service Store - خدمات رقمية باحترافية وسرعة ودعم مستمر.">
   <title>MT Service Store | خدماتك الرقمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +12,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="MT Service Store">
-        <span class="brand-mark">MT</span><span>MT <b>Service</b></span>
-      </a>
+      <a class="brand" href="#home"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav-links" id="navLinks">
         <a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#reviews">التقييمات</a><a href="#faq">الأسئلة الشائعة</a>
@@ -25,70 +22,49 @@
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero container" id="home">
-      <div class="hero-copy">
+      <div class="hero-copy reveal">
         <div class="eyebrow"><span class="pulse"></span> وجهتك للخدمات الرقمية</div>
         <h1>خدماتك الرقمية<br><span>بشكل أذكى وأسرع.</span></h1>
-        <p>في MT Service بنسهّل عليك الوصول للخدمة اللي محتاجها، بتجربة واضحة واهتمام بالتفاصيل ودعم يساعدك في كل خطوة.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#services">استكشف الخدمات <span>←</span></a>
-          <a class="btn btn-ghost" href="#contact">تواصل معنا</a>
-        </div>
-        <div class="hero-note"><span class="note-icon">✓</span> خطوات طلب بسيطة · متابعة عبر Discord</div>
+        <p>كل اللي تحتاجه في مكان واحد. اكتشف خدماتنا، اختار اللي يناسبك، واطلب بسهولة من خلال فريق MT Service.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#services">اكتشف خدماتنا <span>←</span></a><a class="btn btn-outline" href="#contact">تواصل معنا</a></div>
+        <div class="hero-note">✓ سهولة في الطلب &nbsp; · &nbsp; دعم ومتابعة عبر Discord</div>
       </div>
-      <div class="hero-art" aria-label="تصميم تقني تجريدي">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="glass-card">
-          <div class="glass-top"><span class="live-dot"></span><span>MT SERVICE / ONLINE</span><span class="dots">•••</span></div>
-          <div class="big-mark">MT<span>.</span></div>
-          <div class="glass-caption">YOUR DIGITAL SERVICE HUB</div>
-          <div class="glass-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="float-tag tag-top">✦ جودة واهتمام</div><div class="float-tag tag-bottom">◈ دعم ومتابعة</div>
+      <div class="hero-art reveal">
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85" alt="تصميم رقمي وإبداع بصري"><div class="photo-shade"></div></div>
+        <div class="floating-card float-one"><span class="float-icon">✦</span><div><b>خدمات مميزة</b><small>كل شيء في مكان واحد</small></div></div>
+        <div class="floating-card float-two"><span class="status-dot"></span><div><b>نحن هنا لمساعدتك</b><small>تواصل مع فريق الدعم</small></div></div>
+        <div class="red-orbit"></div>
       </div>
     </section>
-
-    <section class="trust-strip">
-      <div class="container trust-items"><span>✦ تجربة سهلة</span><span>◈ خدمات متنوعة</span><span>⌁ تواصل مباشر</span><span>✓ متابعة الطلب</span></div>
-    </section>
-
+    <section class="trust-strip"><div class="container trust-items"><span>✦ تجربة سهلة</span><span>◈ خدمات متنوعة</span><span>⌁ تواصل مباشر</span><span>✓ متابعة الطلب</span></div></section>
     <section class="section container" id="services">
-      <div class="section-heading"><div><div class="eyebrow">خدماتنا</div><h2>اختار الخدمة <span>اللي تناسبك</span></h2></div><p>تفاصيل واضحة وطريقة طلب سهلة من مكان واحد.</p></div>
+      <div class="section-heading reveal"><div><div class="eyebrow">ماذا نقدم؟</div><h2>خدماتنا <span>مصممة ليك</span></h2></div><p>اختار الخدمة المناسبة وابدأ طلبك بخطوات بسيطة.</p></div>
       <div class="service-grid">
-        <article class="service-card"><div class="service-icon">✧</div><span class="service-label">SERVICE 01</span><h3>الخدمات الرقمية</h3><p>مساحة لعرض الخدمات الرقمية المتاحة وتفاصيل كل خدمة.</p><a class="text-link order-link" href="#contact">اطلب الخدمة <b>←</b></a></article>
-        <article class="service-card featured"><div class="popular">مميز</div><div class="service-icon">◈</div><span class="service-label">SERVICE 02</span><h3>خدمات مخصصة</h3><p>عندك طلب مختلف؟ ابعت التفاصيل لفريق الدعم وهنساعدك.</p><a class="text-link order-link" href="#contact">اطلب الخدمة <b>←</b></a></article>
-        <article class="service-card"><div class="service-icon">⌘</div><span class="service-label">SERVICE 03</span><h3>الدعم والمساعدة</h3><p>تواصل معنا للاستفسارات ومتابعة الطلبات والحصول على المساعدة.</p><a class="text-link" href="#contact">تواصل معنا <b>←</b></a></article>
+        <article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=700&q=80" alt="خدمات رقمية"></div><div class="service-content"><span class="service-label">SERVICE 01</span><h3>الخدمات الرقمية</h3><p>اكتشف الخدمات الرقمية المتاحة وتفاصيل كل خدمة بسهولة.</p><a class="text-link order-link" href="#contact">اطلب الخدمة <b>←</b></a></div></article>
+        <article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="خدمات مخصصة وفريق عمل"></div><div class="service-content"><span class="service-label">SERVICE 02</span><h3>خدمات مخصصة</h3><p>عندك طلب مختلف؟ ابعت التفاصيل لفريقنا وهنساعدك.</p><a class="text-link order-link" href="#contact">اطلب الخدمة <b>←</b></a></div></article>
+        <article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-155 chat" alt="دعم فني ومساعدة" onerror="this.src='https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=80'"></div><div class="service-content"><span class="service-label">SERVICE 03</span><h3>الدعم والمساعدة</h3><p>فريقنا جاهز للرد على استفساراتك ومتابعة طلبك.</p><a class="text-link" href="#contact">تواصل معنا <b>←</b></a></div></article>
       </div>
       <p class="section-footnote">* أضف أسماء الخدمات والأسعار والتفاصيل الفعلية قبل استقبال الطلبات.</p>
     </section>
-
     <section class="review-section" id="reviews"><div class="container section">
-      <div class="section-heading"><div><div class="eyebrow">آراء العملاء</div><h2>ثقتكم <span>تفرق معانا</span></h2></div><p>مكان مخصص لعرض تجارب وآراء العملاء.</p></div>
+      <div class="section-heading reveal"><div><div class="eyebrow">آراء العملاء</div><h2>ثقتكم <span>تفرق معانا</span></h2></div><p>مكان مخصص لعرض تجارب وآراء العملاء.</p></div>
       <div class="review-grid">
-        <article class="review-card"><div class="stars">★★★★★</div><p>“تجربة ممتازة والتواصل كان واضح من البداية.”</p><div class="review-person"><span class="avatar">ع</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
-        <article class="review-card"><div class="stars">★★★★★</div><p>“طريقة الطلب سهلة والدعم متعاون.”</p><div class="review-person"><span class="avatar">م</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
-        <article class="review-card"><div class="stars">★★★★★</div><p>“واجهة منظمة وسهولة في الوصول للخدمة.”</p><div class="review-person"><span class="avatar">س</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
-      </div>
-      <p class="section-footnote">التقييمات المعروضة أمثلة شكلية؛ استبدلها بآراء حقيقية بإذن أصحابها.</p>
+        <article class="review-card reveal"><div class="stars">★★★★★</div><p>“تجربة ممتازة والتواصل كان واضح من البداية.”</p><div class="review-person"><span class="avatar">ع</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
+        <article class="review-card reveal"><div class="stars">★★★★★</div><p>“طريقة الطلب سهلة والدعم متعاون.”</p><div class="review-person"><span class="avatar">م</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
+        <article class="review-card reveal"><div class="stars">★★★★★</div><p>“واجهة منظمة وسهولة في الوصول للخدمة.”</p><div class="review-person"><span class="avatar">س</span><div><b>عميل MT</b><small>تقييم تجريبي</small></div></div></article>
+      </div><p class="section-footnote">التقييمات المعروضة أمثلة شكلية؛ استبدلها بآراء حقيقية بإذن أصحابها.</p>
     </div></section>
-
-    <section class="section container faq-section" id="faq">
-      <div class="section-heading"><div><div class="eyebrow">محتاج تعرف إيه؟</div><h2>أسئلة <span>شائعة</span></h2></div></div>
-      <div class="faq-list">
-        <details><summary>إزاي أطلب خدمة؟ <span>＋</span></summary><p>اضغط على «اطلب الآن» أو زر الطلب، وهتنتقل لسيرفر Discord لإرسال تفاصيل طلبك.</p></details>
+    <section class="section container faq-section" id="faq"><div class="section-heading reveal"><div><div class="eyebrow">محتاج تعرف إيه؟</div><h2>أسئلة <span>شائعة</span></h2></div></div>
+      <div class="faq-list reveal">
+        <details><summary>إزاي أطلب خدمة؟ <span>＋</span></summary><p>اضغط على «اطلب الآن» وهتنتقل لسيرفر Discord لإرسال تفاصيل طلبك.</p></details>
         <details><summary>أقدر أسأل عن خدمة قبل الطلب؟ <span>＋</span></summary><p>أكيد، تواصل مع فريق الدعم من خلال سيرفر Discord قبل ما تأكد طلبك.</p></details>
         <details><summary>أتابع طلبي منين؟ <span>＋</span></summary><p>تابع مع فريق الدعم داخل السيرفر باستخدام تفاصيل الطلب اللي قدمتها.</p></details>
       </div>
     </section>
-
-    <section class="contact-section container" id="contact">
-      <div class="contact-panel"><div><div class="eyebrow">جاهز تبدأ؟</div><h2>خلينا نبدأ <span>طلبك الجديد</span></h2><p>ادخل سيرفر Discord وتواصل مع فريق MT Service لمعرفة التفاصيل وتقديم طلبك.</p></div><a class="btn btn-primary discord-link" href="https://discord.com" target="_blank" rel="noopener noreferrer">اطلب الآن عبر Discord <span>↗</span></a></div>
-    </section>
+    <section class="contact-section container" id="contact"><div class="contact-panel reveal"><div><div class="eyebrow">جاهز تبدأ؟</div><h2>خلينا نبدأ <span>طلبك الجديد</span></h2><p>ادخل سيرفر Discord وتواصل مع فريق MT Service لمعرفة التفاصيل وتقديم طلبك.</p></div><a class="btn btn-primary discord-link" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">اطلب الآن عبر Discord <span>↗</span></a></div></section>
   </main>
-
   <footer class="site-footer"><div class="container footer-wrap"><a class="brand" href="#home"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a><p>© <span id="year"></span> MT Service Store. جميع الحقوق محفوظة.</p><a href="#home" class="back-top">العودة للأعلى ↑</a></div></footer>
   <script src="script.js"></script>
-</body>
-</html>
+</body></html>
