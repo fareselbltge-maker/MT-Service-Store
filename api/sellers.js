@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
         const defaultAvatar = Number((BigInt(user.id) >> 22n) % 6n);
         return {
           id: user.id,
+          verified: true,
           username: member.nick || user.global_name || user.username,
           discordUsername: user.username,
           avatar: user.avatar
