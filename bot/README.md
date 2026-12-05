@@ -10,7 +10,7 @@ The bot records seller message activity in Supabase. It stores message IDs and m
    - Server Members Intent
    - Message Content Intent
 4. Copy `.env.example` to `.env` and fill in the values. Never commit `.env`.
-5. Set `DISCORD_GUILD_ID` to your server ID. Set `TICKET_CATEGORY_IDS` to the category IDs containing tickets, or use channel prefixes that match your ticket bot.
+5. The MT Service defaults are `DISCORD_GUILD_ID=807954856743665685`, `SELLER_ROLE_ID=1558577666515533844`, and `TICKET_CATEGORY_IDS=1558577686451060756`. Adjust them in `.env` only if your Discord setup changes.
 6. Install and run with Node.js 20 or newer: `npm install`, then `npm start`.
 
 ## Hosting
