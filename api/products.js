@@ -16,14 +16,15 @@ function clean(value) {
 }
 // Real photographic fallbacks for Discord posts that do not include their own image.
 const CATEGORY_PHOTOS = {
-  nitro: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=1200&q=85",
-  effects: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
-  boost: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85",
-  accounts: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
-  robux: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
-  visa: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85",
-  credit: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
-  "post-prices": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85"
+  // Category-specific artwork: official/product imagery rather than unrelated stock photos.
+  nitro: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/68888f017bef66840aa37d14_Nitro-bg.png",
+  effects: "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/688bbfec88fb6c55f8e87c0f_imgonline-com-ua-Resize-JSJAo2mDwZhTEs.webp",
+  boost: "https://support.discord.com/hc/article_attachments/360049474152",
+  accounts: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+  robux: "https://tr.rbxcdn.com/180DAY-70b6a4a95f337d0c4cf5379cd51774e8/420/420/Image/Png/noFilter",
+  visa: "https://static-ecapac.acer.com/media/wysiwyg/HK/payment_icons/Visa.jpg",
+  credit: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=85",
+  "post-prices": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85"
 };
 function fallbackPhoto(category) {
   return CATEGORY_PHOTOS[category.id] || CATEGORY_PHOTOS.accounts;
