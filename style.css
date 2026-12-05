@@ -229,3 +229,29 @@
 @media(prefers-reduced-motion:reduce){
   .home-page main>.scroll-reveal{opacity:1;transform:none;filter:none;transition:none}
 }
+
+
+/* Scroll reveal v2 — hide each homepage section until it enters the viewport */
+.home-page main>section.scroll-reveal{
+  opacity:0!important;
+  transform:translate3d(0,58px,0) scale(.975)!important;
+  filter:blur(10px)!important;
+  transition:opacity .95s ease,transform .95s cubic-bezier(.16,1,.3,1),filter .95s ease!important;
+  will-change:opacity,transform,filter;
+}
+.home-page main>section.scroll-reveal.visible{
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+  filter:blur(0)!important;
+}
+.home-page main>section.scroll-reveal:nth-child(2){transition-delay:.08s!important}
+.home-page main>section.scroll-reveal:nth-child(3){transition-delay:.14s!important}
+.home-page main>section.scroll-reveal:nth-child(4){transition-delay:.20s!important}
+.home-page #services .service-card{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1);
+}
+.home-page #services.visible .service-card{opacity:1;transform:translateY(0)}
+.home-page #services.visible .service-card:nth-child(2){transition-delay:.12s}
+.home-page #services.visible .service-card:nth-child(3){transition-delay:.24s}
