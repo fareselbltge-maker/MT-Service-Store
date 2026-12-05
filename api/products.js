@@ -5,13 +5,14 @@ const CATEGORIES = [
   { id: "accounts", name: "Accounts", channel: "1558577747909935184", icon: "◉", color: "#0ea5e9" },
   { id: "robux", name: "Robux", channel: "1572597606411014254", icon: "R$", color: "#16a34a" },
   { id: "visa", name: "Visa", channel: "1558577744915464263", icon: "▤", color: "#1d4ed8" },
-  { id: "credit", name: "Credit", channel: "1562807089422925954", icon: "◇", color: "#d97706" }
+  { id: "credit", name: "Credit", channel: "1562807089422925954", icon: "◇", color: "#d97706" },
+  { id: "post-prices", name: "Post Prices", channel: "1558577757842047036", icon: "📣", color: "#c026d3" }
 ];
 
-const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\\s*\\d+(?:[.,]\\d+)?|\\d+(?:[.,]\\d+)?\\s*(?:<a?:[A-Za-z0-9_]+:\\d+>|[$€£¥₹]|USD|US\\s*Dollars?|EUR|GBP|EGP|L\\.?E\\.?|LE|جنيه(?:\\s*مصري)?|ج\\.?م\\.?|دولار(?:\\s*أمريكي)?|ريال(?:\\s*سعودي)?|SAR|AED|درهم(?:\\s*إماراتي)?|د\\.?إ\\.?))/i;
+const MONEY = /(?:(?:[$€£¥₹]|USD|EUR|GBP|EGP|SAR|AED)\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:<a?:[A-Za-z0-9_]+:\d+>|[$€£¥₹]|USD|US\s*Dollars?|EUR|GBP|EGP|L\.?E\.?|LE|جنيه(?:\s*مصري)?|ج\.?م\.?|دولار(?:\s*أمريكي)?|ريال(?:\s*سعودي)?|SAR|AED|درهم(?:\s*إماراتي)?|د\.?إ\.?))/i;
 
 function clean(value) {
-  return String(value || "").replace(/<@!?\\d+>/g, "").replace(/\\s+/g, " ").trim();
+  return String(value || "").replace(/<@!?\d+>/g, "").replace(/\s+/g, " ").trim();
 }
 function escapeXml(value) {
   return String(value || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&apos;" }[c]));
