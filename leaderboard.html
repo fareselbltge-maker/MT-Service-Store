@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ترتيب البائعين في MT Service حسب النشاط والإنجازات المسجلة فعليًا.">
+  <title>ترتيب البائعين | MT Service Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=motion9"><link rel="stylesheet" href="leaderboard.css?v=leaderboard1">
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="deliveries.html">التسليمات</a><a href="sellers.html">البائعون</a><a class="active" href="leaderboard.html">ترتيب البائعين</a><a href="index.html#reviews">التقييمات</a><a class="nav-cta" href="https://discord.gg/j4zBP8hcqX" target="_blank" rel="noopener noreferrer">تواصل معنا</a></nav>
+</div></header>
+<main class="container leaderboard-page">
+  <section class="leaderboard-hero"><span class="leaderboard-kicker">MT SERVICE / SELLER RANKINGS</span><div class="leaderboard-live"><i></i><span>ترتيب حسب النشاط المسجل</span></div><h1>أبطال <span>MT Service</span></h1><p>تابع أفضل البائعين بناءً على نشاطهم وإنجازاتهم الفعلية داخل مجتمعنا.</p>
+    <div class="leaderboard-summary"><div><strong id="sellerTotal">—</strong><span>بائع معتمد</span></div><div><strong id="completedTotal">—</strong><span>تذكرة مكتملة</span></div><div><strong id="pointsTotal">—</strong><span>نقطة مسجلة</span></div></div>
+  </section>
+  <section class="leaderboard-section">
+    <div class="leaderboard-heading"><div><span class="leaderboard-kicker">THE TOP THREE</span><h2>منصة <span>الأبطال</span></h2><p>أعلى ثلاثة بائعين حسب النقاط المسجلة.</p></div><button id="refreshLeaderboard" type="button">↻ تحديث الترتيب</button></div>
+    <div class="leaderboard-podium" id="leaderboardPodium"><div class="leaderboard-state">جاري تحميل ترتيب البائعين...</div></div>
+  </section>
+  <section class="leaderboard-section leaderboard-all-section"><div class="leaderboard-heading"><div><span class="leaderboard-kicker">SELLER RANKINGS</span><h2>كل <span>البائعين</span></h2><p>الترتيب الكامل وإحصائيات كل بائع.</p></div><span class="leaderboard-updated" id="leaderboardUpdated">يتم الاتصال...</span></div>
+    <div class="leaderboard-table-wrap"><div class="leaderboard-table-head"><span>الترتيب والبائع</span><span>التذاكر المكتملة</span><span>الرسائل</span><span>النقاط</span></div><div id="leaderboardList" class="leaderboard-list"><div class="leaderboard-state">جاري تحميل البيانات...</div></div></div>
+    <p class="leaderboard-note" id="leaderboardNote">النقاط: رسالة عامة = 1، رسالة داخل تذكرة = 2، تذكرة مكتملة = 10. يتم احتسابها من بيانات متتبع Discord.</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-wrap"><a class="brand" href="index.html"><span class="brand-mark">MT</span><span>MT <b>Service</b></span></a><p>© <span id="year"></span> MT Service Store. جميع الحقوق محفوظة.</p><a href="#" class="back-top">العودة للأعلى ↑</a></div></footer>
+<script src="script.js"></script><script src="leaderboard.js"></script>
+</body></html>
