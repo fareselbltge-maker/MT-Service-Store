@@ -85,8 +85,18 @@ async function loadSellerActivity(id){
   const data=await r.json();if(data.tracking!==true)throw Error("not configured");
   for(const key of ["serverMessages","ticketMessages","completedTickets","level","rank"]){const el=document.querySelector('[data-stat="'+key+'"]');if(el&&data[key]!=null)el.textContent=typeof data[key]==="number"?data[key].toLocaleString("en-US"):data[key];}
   if(status)status.textContent="نظام التتبع يعمل";if(message)message.textContent="يتم عرض البيانات المسجلة فعليًا لهذا البائع.";
+  if(Array.isArray(data.activityByDay))renderSellerActivityChart(data.activityByDay);
  }catch(e){if(status)status.textContent="لم يبدأ تسجيل النشاط بعد";if(message)message.textContent="لا توجد قاعدة بيانات نشاط متصلة حاليًا؛ لن يتم عرض أرقام وهمية.";}
 }
+function renderSellerActivityChart(points){
+ const host=document.getElementById("sellerActivityChart");if(!host||!points.length)return;
+ const values=points.map(p=>Math.max(0,Number(p.messages)||0)),max=Math.max(1,...values);
+ const coords=values.map((v,i)=>({x:30+i*640/Math.max(1,values.length-1),y:170-v/max*130}));
+ const path=coords.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ");
+ const dots=coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="#c91f2d" stroke="#fff" stroke-width="2"/>').join("");
+ host.innerHTML='<svg viewBox="0 0 700 210" role="img" aria-label="نشاط البائع خلال آخر سبعة أيام"><path d="M30 40H670 M30 105H670 M30 170H670" stroke="#e9edf2" stroke-width="1" stroke-dasharray="4 5" fill="none"/><path d="'+path+'" fill="none" stroke="#c91f2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg><div class="chart-dates">'+points.map(p=>'<span>'+escapeHtml(p.label||"")+'</span>').join("")+'</div>';
+}
+
 loadDiscordReviews();
 loadDiscordSellers();
 loadSellerProfile();
